@@ -1,0 +1,492 @@
+{
+  "Header": {
+    "Thị trường": "Thị trường",
+    "Liên hệ ngay": "Liên hệ ngay"
+  },
+  "About": {
+    "title": "Về Code Bank",
+    "subtitle": "Chúng tôi là đối tác tin cậy trong hành trình chuyển đổi số và phát triển bền vững",
+    "slides": {
+      "aboutCodeBank": {
+        "title": "Về Code Bank",
+        "description": "Code Bank là công ty công nghệ hàng đầu chuyên về phát triển phần mềm, tư vấn chuyển đổi số và cung cấp giải pháp công nghệ toàn diện. Với đội ngũ chuyên gia giàu kinh nghiệm, chúng tôi cam kết mang đến những giải pháp tối ưu nhất cho khách hàng.",
+        "features": [
+          "Hơn 10 năm kinh nghiệm trong lĩnh vực IT",
+          "Đội ngũ hơn 100+ chuyên gia công nghệ",
+          "Phục vụ hơn 500+ khách hàng lớn nhỏ",
+          "Có mặt tại 3 thành phố lớn: Hà Nội, TP.HCM, Đà Nẵng"
+        ]
+      },
+      "coreCapabilities": {
+        "title": "Năng lực cốt lõi",
+        "description": "Chúng tôi tự hào với những năng lực chuyên môn sâu rộng trong các lĩnh vực công nghệ hiện đại, đáp ứng mọi nhu cầu của doanh nghiệp trong kỷ nguyên số.",
+        "features": [
+          "Phát triển ứng dụng web/mobile",
+          "Tư vấn chuyển đổi số",
+          "Bảo mật và an ninh mạng",
+          "Trí tuệ nhân tạo và Machine Learning"
+        ]
+      },
+      "coreValues": {
+        "title": "Giá trị cốt lõi",
+        "description": "Code Bank xây dựng văn hóa doanh nghiệp dựa trên những giá trị cốt lõi, tạo nền tảng vững chắc cho sự phát triển bền vững và lâu dài.",
+        "features": [
+          "Sáng tạo và đổi mới không ngừng",
+          "Chất lượng và uy tín hàng đầu",
+          "Đối tác tin cậy, lâu dài",
+          "Trách nhiệm với xã hội và môi trường"
+        ]
+      }
+    },
+    "stats": {
+      "experience": {
+        "number": "10+",
+        "label": "Năm kinh nghiệm"
+      },
+      "experts": {
+        "number": "100+",
+        "label": "Chuyên gia"
+      },
+      "projects": {
+        "number": "500+",
+        "label": "Dự án thành công"
+      },
+      "satisfaction": {
+        "number": "99%",
+        "label": "Khách hàng hài lòng"
+      }
+    }
+  },
+  "Contact": {
+    "title": "Liên Hệ Với Chúng Tôi",
+    "subtitle": "Hãy để lại thông tin, chúng tôi sẽ liên hệ lại trong thời gian sớm nhất!",
+    "form": {
+      "title": "Gửi Tin Nhắn",
+      "fields": {
+        "name": "Họ và tên *",
+        "email": "Email *",
+        "phone": "Số điện thoại",
+        "company": "Công ty",
+        "service": "Dịch vụ quan tâm",
+        "message": "Nội dung tin nhắn *"
+      },
+      "placeholders": {
+        "name": "Nhập họ và tên",
+        "email": "example@email.com",
+        "phone": "0123456789",
+        "company": "Tên công ty",
+        "service": "Chọn dịch vụ",
+        "message": "Mô tả chi tiết về dự án hoặc yêu cầu của bạn..."
+      },
+      "services": [
+        "Phát triển ứng dụng web",
+        "Phát triển ứng dụng mobile",
+        "Tư vấn chuyển đổi số",
+        "Bảo mật và an ninh mạng",
+        "Trí tuệ nhân tạo",
+        "AI & Machine Learning",
+        "Blockchain",
+        "Khác"
+      ],
+      "submit": "Gửi Tin Nhắn",
+      "submitting": "Đang gửi...",
+      "successTitle": "Gửi Thành Công!",
+      "successMessage": "Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm nhất có thể."
+    },
+    "info": {
+      "title": "Thông Tin Liên Hệ",
+      "items": [
+        {
+          "icon": "📍",
+          "title": "Địa chỉ",
+          "content": "Tầng 5M, Tòa Hei Tower, số 1 Đường Ngụy Như Kon Tum, Phường Nhân Chính, Quận Thanh Xuân, Thành phố Hà Nội, Việt Nam"
+        },
+        { "icon": "📞", "title": "Điện thoại", "content": "+84 342244132" },
+        { "icon": "✉️", "title": "Email", "content": "info@codebank.vn" },
+        { "icon": "🌐", "title": "Website", "content": "www.conbank.vn" },
+        { "icon": "🌐", "title": "Website", "content": "www.conbank.com.vn" }
+      ]
+    },
+    "workingHours": {
+      "title": "Giờ Làm Việc",
+      "items": ["Thứ 2 - Thứ 7: 9:00 - 17:00", "Chủ nhật: Nghỉ"]
+    },
+    "social": {
+      "title": "Theo Dõi Chúng Tôi",
+      "items": [
+        { "icon": "📘", "label": "Facebook" },
+        { "icon": "📷", "label": "Instagram" },
+        { "icon": "🐦", "label": "Twitter" },
+        { "icon": "💼", "label": "LinkedIn" }
+      ]
+    }
+  },
+  "Footer": {
+    "company": {
+      "title": "Công ty",
+      "links": [
+        { "name": "Về chúng tôi", "href": "#about" },
+        { "name": "Dự án", "href": "#projects" },
+        { "name": "Tầm nhìn", "href": "#vision" },
+        { "name": "Tuyển dụng", "href": "#" },
+        { "name": "Tin tức", "href": "#" }
+      ]
+    },
+    "services": {
+      "title": "Dịch vụ",
+      "links": [
+        { "name": "Phát triển web", "href": "#" },
+        { "name": "Phát triển mobile", "href": "#" },
+        { "name": "Tư vấn chuyển đổi số", "href": "#" },
+        { "name": "Bảo mật mạng", "href": "#" },
+        { "name": "AI & Machine Learning", "href": "#" }
+      ]
+    },
+    "support": {
+      "title": "Hỗ trợ",
+      "links": [
+        { "name": "Trung tâm hỗ trợ", "href": "#" },
+        { "name": "Tài liệu API", "href": "#" },
+        { "name": "Hướng dẫn sử dụng", "href": "#" },
+        { "name": "Liên hệ kỹ thuật", "href": "#contact" },
+        { "name": "FAQ", "href": "#" }
+      ]
+    },
+    "legal": {
+      "links": [
+        { "name": "Chính sách bảo mật", "href": "#" },
+        { "name": "Điều khoản sử dụng", "href": "#" },
+        { "name": "Chính sách cookie", "href": "#" },
+        { "name": "GDPR", "href": "#" }
+      ]
+    },
+    "social": {
+      "links": [
+        { "name": "Facebook", "icon": "📘", "href": "#" },
+        { "name": "Twitter", "icon": "🐦", "href": "#" },
+        { "name": "LinkedIn", "icon": "💼", "href": "#" },
+        { "name": "Instagram", "icon": "📷", "href": "#" },
+        { "name": "YouTube", "icon": "📺", "href": "#" }
+      ]
+    },
+    "newsletter": {
+      "title": "Đăng ký nhận tin",
+      "desc": "Nhận thông tin mới nhất về công nghệ và dự án của chúng tôi",
+      "placeholder": "Email của bạn",
+      "button": "Đăng ký"
+    },
+    "copyright": "© {{year}} codebank. Tất cả quyền được bảo lưu.",
+    "backToTop": "Lên đầu trang",
+    "companyName": "Code Bank",
+    "companyDesc": "Đối tác tin cậy trong hành trình chuyển đổi số và phát triển bền vững. Chúng tôi cam kết mang đến những giải pháp công nghệ tối ưu nhất."
+  },
+  "Hero": {
+    "banners": [
+      {
+        "title": "Khám Phá Đột Phá",
+        "description": "Khơi dậy tinh thần tiên phong, dẫn lối tới những thành tựu đột phá trong công nghệ hiện đại.",
+        "backgroundImage": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+      },
+      {
+        "title": "Khơi Nguồn Sáng Tạo",
+        "description": "Khơi mở tiềm năng đổi mới và thúc đẩy ý tưởng sáng tạo, mang lại giải pháp đột phá cho thời đại số.",
+        "backgroundImage": "https://images.unsplash.com/photo-1516321497487-e288fb19713f"
+      },
+      {
+        "title": "Hành Trình Bền Vững",
+        "description": "Đồng hành cùng phát triển bền vững, mang đến công nghệ thân thiện môi trường cho hành tinh xanh.",
+        "backgroundImage": "https://images.unsplash.com/photo-1518770660439-4636190af475"
+      },
+      {
+        "title": "Kết Nối Không Biên Giới",
+        "description": "Tạo mạng lưới kết nối mạnh mẽ giữa con người và công nghệ, mở rộng cơ hội hợp tác trong kỷ nguyên số.",
+        "backgroundImage": "https://tuyensinh.uit.edu.vn/sites/default/files/uploads/images/201803/31-12-2017-cong-bo-10-su-kien-cong-nghe-thong-tin-truyen-thong-tieu-bieu-nam-2017-22904cea-details.jpg"
+      }
+    ],
+    "buttons": {
+      "projects": "Xem dự án",
+      "contact": "Liên hệ"
+    }
+  },
+  "Navigation": {
+    "menuItems": [
+      { "name": "Trang chủ", "href": "#home" },
+      { "name": "Về chúng tôi", "href": "#about" },
+      { "name": "Sản phẩm", "href": "#projects" },
+      { "name": "Tầm nhìn", "href": "#vision" },
+      { "name": "Liên hệ", "href": "#contact" }
+    ],
+    "contactButton": "Liên hệ ngay",
+    "languageLabel": "Ngôn ngữ:"
+  },
+  "Partners": {
+    "title": "Đối tác chiến lược",
+    "subtitle": "Chúng tôi tự hào hợp tác cùng các tổ chức và doanh nghiệp hàng đầu tại Việt Nam.",
+    "logos": [
+      {
+        "src": "/logos/VNMB.png",
+        "alt": "Vietnamobile – nhà mạng di động Việt Nam",
+        "title": "Vietnamobile",
+        "href": "https://www.vietnamobile.com.vn"
+      },
+      {
+        "src": "/logos/VTB.png",
+        "alt": "VietinBank – Ngân hàng Công Thương Việt Nam",
+        "title": "VietinBank",
+        "href": "https://www.vietinbank.vn"
+      },
+      {
+        "src": "/logos/HQ.png",
+        "alt": "Hải quân Việt Nam – biểu tượng mỏ neo và vòng nguyệt quế",
+        "title": "Hải quân Việt Nam",
+        "href": "https://www.quanhanhuyentinh.vn"
+      },
+      {
+        "src": "/logos/VPB.png",
+        "alt": "VPBank – Ngân hàng Việt Nam Thịnh Vượng",
+        "title": "VPBank",
+        "href": "https://www.vpbank.com.vn"
+      },
+      {
+        "src": "/logos/VCB.png",
+        "alt": "Vietcombank – Ngân hàng Ngoại thương Việt Nam",
+        "title": "Vietcombank",
+        "href": "https://www.vietcombank.com.vn"
+      },
+      {
+        "src": "/logos/AB.png",
+        "alt": "Ngân hàng Nông nghiệp và Phát triển Nông thôn (Agribank)",
+        "title": "Agribank",
+        "href": "https://www.agribank.com.vn"
+      },
+      {
+        "src": "/logos/VT.png",
+        "alt": "Viettel – Tập đoàn Viễn thông Quân đội Việt Nam",
+        "title": "Viettel",
+        "href": "https://www.viettel.com.vn"
+      }
+    ]
+  },
+  "projects": {
+    "portfolio": "Portfolio",
+    "title": "Dự án và sản phẩm",
+    "subtitle": "tiêu biểu",
+    "description": "Khám phá các dự án công nghệ tiên tiến và sáng tạo mà chúng tôi đã thực hiện thành công",
+    "previousSlide": "Slide trước",
+    "nextSlide": "Slide tiếp theo",
+    "goToSlide": "Đi đến slide {{number}}",
+    "viewAll": "Xem tất cả dự án",
+    "showLess": "Ẩn bớt",
+    "items": [
+      {
+        "id": "1",
+        "title": "Hệ thống quản lý doanh nghiệp",
+        "category": "Enterprise Solution",
+        "description": "Phát triển hệ thống ERP toàn diện cho tập đoàn lớn với hơn 10,000 nhân viên, tích hợp quản lý nhân sự, tài chính, kho vận và báo cáo thời gian thực.",
+        "technologies": ["React", "Node.js", "PostgreSQL", "Redis"],
+        "duration": "12 tháng",
+        "team": "15 thành viên",
+        "website": "https://congty.codebank.vn",
+        "results": [
+          "Tăng hiệu suất làm việc 40%",
+          "Giảm chi phí vận hành 25%",
+          "Tích hợp với 20+ hệ thống bên thứ 3"
+        ]
+      },
+      {
+        "id": "2",
+        "title": "Ứng dụng thương mại điện tử",
+        "category": "E-commerce Platform",
+        "description": "Xây dựng nền tảng thương mại điện tử hiện đại với khả năng xử lý hàng triệu giao dịch mỗi ngày, tích hợp thanh toán đa nền tảng và hệ thống quản lý kho thông minh.",
+        "technologies": ["Next.js", "TypeScript", "MongoDB", "AWS"],
+        "duration": "8 tháng",
+        "team": "12 thành viên",
+        "website": "https://tmđt.codebank.vn",
+        "results": [
+          "Tăng doanh thu 60%",
+          "Cải thiện trải nghiệm người dùng",
+          "Hỗ trợ 100,000+ sản phẩm"
+        ]
+      },
+      {
+        "id": "3",
+        "title": "Hệ thống AI Chatbot",
+        "category": "Artificial Intelligence",
+        "description": "Phát triển chatbot thông minh sử dụng AI và Machine Learning để hỗ trợ khách hàng 24/7, tích hợp với hệ thống CRM và có khả năng học hỏi từ tương tác.",
+        "technologies": ["Python", "TensorFlow", "NLP", "Docker"],
+        "duration": "6 tháng",
+        "team": "8 thành viên",
+        "website": "https://tmđt.codebank.vn",
+        "results": [
+          "Giảm 70% thời gian phản hồi",
+          "Độ chính xác 95%",
+          "Hỗ trợ 5 ngôn ngữ"
+        ]
+      },
+      {
+        "id": "4",
+        "title": "Website công ty",
+        "category": "Website",
+        "description": "Thiết kế và phát triển website giới thiệu công ty chuyên nghiệp, tối ưu SEO, giao diện hiện đại, tương thích đa thiết bị.",
+        "technologies": ["Next.js", "TypeScript", "TailwindCSS"],
+        "duration": "2 tháng",
+        "team": "5 thành viên",
+        "website": "https://tmđt.codebak.vn",
+        "results": [
+          "Tăng nhận diện thương hiệu",
+          "Tối ưu tốc độ tải trang",
+          "Chuẩn SEO, dễ quản trị"
+        ]
+      },
+      {
+        "id": "5",
+        "title": "Website thương mại điện tử",
+        "category": "E-commerce Website",
+        "description": "Phát triển website bán hàng trực tuyến với giỏ hàng, thanh toán online, quản lý sản phẩm và đơn hàng, tích hợp vận chuyển.",
+        "technologies": ["React", "Node.js", "MongoDB"],
+        "duration": "3 tháng",
+        "team": "7 thành viên",
+        "results": [
+          "Tăng doanh số bán hàng",
+          "Quản lý đơn hàng tự động",
+          "Thanh toán đa phương thức"
+        ]
+      }
+    ],
+    "detail": {
+      "breadcrumb": {
+        "home": "Trang chủ",
+        "projects": "Dự án"
+      },
+      "technologiesUsed": "Công nghệ sử dụng",
+      "outstandingResults": "Kết quả nổi bật",
+      "interestedInProject": "Quan tâm đến dự án này?",
+      "interestedDescription": "Liên hệ với chúng tôi để tìm hiểu thêm về cách chúng tôi có thể giúp bạn xây dựng giải pháp tương tự.",
+      "contactNow": "Liên hệ ngay",
+      "viewWebsite": "Xem Website",
+      "relatedProducts": "Sản phẩm liên quan",
+      "viewAllProjects": "Xem tất cả"
+    }
+  },
+  "Vision": {
+    "title": "Tầm Nhìn & Sứ Mệnh",
+    "description": "Hành trình tiên phong công nghệ",
+    "vision": {
+      "title": "Tầm Nhìn",
+      "desc": "Trở thành đối tác công nghệ hàng đầu tại Việt Nam và Đông Nam Á, dẫn dắt chuyển đổi số và phát triển bền vững.",
+      "items": [
+        { "icon": "🚀", "text": "Đổi mới công nghệ", "color": "bg-blue-500" },
+        { "icon": "🌏", "text": "Mở rộng khu vực", "color": "bg-indigo-500" },
+        {
+          "icon": "🏗️",
+          "text": "Hệ sinh thái công nghệ",
+          "color": "bg-purple-500"
+        }
+      ],
+      "stats": [
+        {
+          "year": "2025",
+          "label": "Năm mục tiêu",
+          "color": "bg-blue-50",
+          "textColor": "text-blue-800",
+          "descColor": "text-blue-600"
+        },
+        {
+          "year": "Top 10",
+          "label": "Công ty IT VN",
+          "color": "bg-indigo-50",
+          "textColor": "text-indigo-800",
+          "descColor": "text-indigo-600"
+        }
+      ]
+    },
+    "mission": {
+      "title": "Sứ Mệnh",
+      "desc": "Đưa giải pháp công nghệ đến doanh nghiệp, tối ưu hóa hiệu quả và tạo giá trị bền vững.",
+      "items": [
+        {
+          "icon": "💡",
+          "text": "Sáng tạo không ngừng",
+          "color": "bg-blue-500"
+        },
+        {
+          "icon": "✨",
+          "text": "Chất lượng vượt trội",
+          "color": "bg-indigo-500"
+        },
+        {
+          "icon": "🌟",
+          "text": "Phát triển cộng đồng",
+          "color": "bg-purple-500"
+        }
+      ],
+      "stats": [
+        {
+          "label": "Khách hàng hài lòng",
+          "value": "98%",
+          "color": "bg-blue-500"
+        },
+        {
+          "label": "Dự án thành công",
+          "value": "95%",
+          "color": "bg-indigo-500"
+        },
+        { "label": "Tăng trưởng", "value": "150%", "color": "bg-purple-500" }
+      ]
+    },
+    "values": {
+      "title": "Giá Trị Cốt Lõi",
+      "desc": "Văn hóa doanh nghiệp dựa trên đạo đức và trách nhiệm",
+      "items": [
+        {
+          "icon": "🏆",
+          "title": "Tính Toàn Vẹn",
+          "desc": "Minh bạch và đạo đức trong kinh doanh",
+          "color": "bg-blue-500"
+        },
+        {
+          "icon": "🤝",
+          "title": "Tinh Thần Đồng Đội",
+          "desc": "Hợp tác để đạt mục tiêu chung",
+          "color": "bg-indigo-500"
+        },
+        {
+          "icon": "📚",
+          "title": "Học Hỏi Liên Tục",
+          "desc": "Cải tiến và phát triển kỹ năng",
+          "color": "bg-purple-500"
+        }
+      ]
+    },
+    "goals": {
+      "title": "Mục Tiêu 2025",
+      "desc": "Cột mốc phát triển",
+      "items": [
+        {
+          "icon": "🏅",
+          "title": "Top 10",
+          "subtitle": "Công ty IT VN",
+          "color": "bg-blue-500"
+        },
+        {
+          "icon": "👥",
+          "title": "1000+",
+          "subtitle": "Khách hàng",
+          "color": "bg-indigo-500"
+        },
+        {
+          "icon": "🌏",
+          "title": "5 Quốc Gia",
+          "subtitle": "Mở rộng",
+          "color": "bg-purple-500"
+        },
+        {
+          "icon": "💰",
+          "title": "100M USD",
+          "subtitle": "Doanh thu",
+          "color": "bg-teal-500"
+        }
+      ]
+    }
+  }
+}

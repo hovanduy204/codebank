@@ -1,0 +1,232 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
+
+const animationVariants = {
+  background: {
+    initial: { opacity: 0, scale: 1.1, filter: "blur(8px)" },
+    animate: {
+      opacity: 1,
+      scale: 1,
+      filter: "blur(0px)",
+      transition: { duration: 1.5, ease: [0.4, 0, 0.2, 1] },
+    },
+    exit: {
+      opacity: 0,
+      scale: 1.05,
+      filter: "blur(4px)",
+      transition: { duration: 0.7, ease: [0.4, 0, 0.2, 1] },
+    },
+  },
+  content: {
+    initial: { opacity: 0, y: 50 },
+    animate: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 1,
+        ease: [0.4, 0, 0.2, 1],
+        delay: 0.4,
+      },
+    },
+    exit: {
+      opacity: 0,
+      y: -30,
+      transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] },
+    },
+  },
+  title: {
+    initial: { opacity: 0, y: 40, filter: "blur(12px)" },
+    animate: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: {
+        duration: 1.2,
+        ease: [0.4, 0, 0.2, 1],
+        delay: 0.5,
+      },
+    },
+    exit: {
+      opacity: 0,
+      y: -20,
+      filter: "blur(6px)",
+      transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] },
+    },
+  },
+  description: {
+    initial: { opacity: 0, y: 30 },
+    animate: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 1,
+        ease: [0.4, 0, 0.2, 1],
+        delay: 0.7,
+      },
+    },
+    exit: {
+      opacity: 0,
+      y: -20,
+      transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] },
+    },
+  },
+  button: {
+    initial: { opacity: 0, y: 30 },
+    animate: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+        ease: [0.4, 0, 0.2, 1],
+        delay: 0.9,
+      },
+    },
+  },
+} as const;
+
+interface BannerContentProps {
+  banner: { title: string; description: string; backgroundImage: string };
+  index: number;
+}
+
+const BannerContent = ({ banner, index }: BannerContentProps) => {
+  return (
+    <div className="flex flex-col items-center text-center space-y-6">
+      <motion.h2
+        key={`title-${index}`}
+        variants={animationVariants.title}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+        className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight drop-shadow-lg"
+      >
+        {banner.title}
+      </motion.h2>
+      <motion.p
+        key={`desc-${index}`}
+        variants={animationVariants.description}
+        initial="initial"
+        animate="animate"
+        exit="exit"
+        className="text-base sm:text-lg md:text-xl text-gray-100/90 max-w-3xl leading-relaxed px-6"
+      >
+        {banner.description}
+      </motion.p>
+    </div>
+  );
+};
+
+export default function Hero() {
+  const { t } = useTranslation();
+  const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
+  // Lấy dữ liệu từ i18n
+  const banners = t("Hero.banners", { returnObjects: true }) as Array<{
+    title: string;
+    description: string;
+    backgroundImage: string;
+  }>;
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentBannerIndex((prev) => (prev + 1) % banners.length);
+    }, 7000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    element?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gray-900">
+      <style jsx global>{`
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+        body {
+          font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+            Roboto, sans-serif;
+        }
+      `}</style>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`bg-${currentBannerIndex}`}
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url(${banners[currentBannerIndex].backgroundImage})`,
+          }}
+          variants={animationVariants.background}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-black/70 via-indigo-950/60 to-blue-950/70" />
+        </motion.div>
+      </AnimatePresence>
+      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div className="min-h-[300px] sm:min-h-[340px] md:min-h-[380px] flex items-center justify-center mb-14">
+          <AnimatePresence mode="wait">
+            <BannerContent
+              key={`content-${currentBannerIndex}`}
+              banner={banners[currentBannerIndex]}
+              index={currentBannerIndex}
+            />
+          </AnimatePresence>
+        </div>
+        <motion.div
+          className="flex flex-col sm:flex-row gap-5 justify-center items-center"
+          variants={animationVariants.button}
+          initial="initial"
+          animate="animate"
+        >
+          <motion.button
+            className="relative px-12 py-4 bg-gradient-to-r from-indigo-500 to-blue-600 text-white text-lg font-semibold rounded-full shadow-2xl backdrop-blur-md overflow-hidden group cursor-pointer"
+            whileHover={{
+              scale: 1.06,
+              boxShadow: "0 15px 30px rgba(99, 102, 241, 0.5)",
+            }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => scrollToSection("projects")}
+          >
+            <span className="relative z-10">{t("Hero.buttons.projects")}</span>
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-r from-blue-500 to-indigo-400"
+              initial={{ x: "-100%" }}
+              whileHover={{ x: 0 }}
+              transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+            />
+          </motion.button>
+          <motion.button
+            className="px-12 py-4 border-2 border-white/40 backdrop-blur-md text-white text-lg font-semibold rounded-full shadow-2xl hover:bg-white/20 hover:border-white/60 transition-all duration-300 cursor-pointer"
+            whileHover={{
+              scale: 1.06,
+              boxShadow: "0 15px 30px rgba(255, 255, 255, 0.3)",
+            }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => scrollToSection("contact")}
+          >
+            {t("Hero.buttons.contact")}
+          </motion.button>
+        </motion.div>
+        <div className="flex justify-center gap-3 mt-16">
+          {banners.map((_, index) => (
+            <motion.button
+              key={index}
+              className={`h-2 rounded-full transition-all duration-500 ${
+                index === currentBannerIndex
+                  ? "w-14 bg-indigo-400"
+                  : "w-2 bg-white/50 hover:bg-white/80"
+              }`}
+              onClick={() => setCurrentBannerIndex(index)}
+              whileHover={{ scale: 1.3 }}
+              whileTap={{ scale: 0.8 }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,496 @@
+{
+  "Header": {
+    "Thị trường": "Market",
+    "Liên hệ ngay": "Contact Now"
+  },
+  "About": {
+    "title": "About Code Bank",
+    "subtitle": "We are a trusted partner in your digital transformation and sustainable development journey",
+    "slides": {
+      "aboutCodeBank": {
+        "title": "About Code Bank",
+        "description": "Code Bank is a leading technology company specializing in software development, digital transformation consulting, and comprehensive technology solutions. With a team of experienced experts, we are committed to delivering the most optimal solutions for our clients.",
+        "features": [
+          "Over 10 years of experience in IT field",
+          "Team of 100+ technology experts",
+          "Serving 500+ clients of all sizes",
+          "Present in 3 major cities: Hanoi, Ho Chi Minh City, Da Nang"
+        ]
+      },
+      "coreCapabilities": {
+        "title": "Core Capabilities",
+        "description": "We pride ourselves on our deep professional capabilities in modern technology fields, meeting all business needs in the digital era.",
+        "features": [
+          "Web/mobile application development",
+          "Digital transformation consulting",
+          "Security and cybersecurity",
+          "Artificial Intelligence and Machine Learning"
+        ]
+      },
+      "coreValues": {
+        "title": "Core Values",
+        "description": "Code Bank builds corporate culture based on core values, creating a solid foundation for sustainable and long-term development.",
+        "features": [
+          "Continuous innovation and creativity",
+          "Leading quality and reputation",
+          "Trusted, long-term partner",
+          "Responsibility to society and environment"
+        ]
+      }
+    },
+    "stats": {
+      "experience": {
+        "number": "10+",
+        "label": "Years of Experience"
+      },
+      "experts": {
+        "number": "100+",
+        "label": "Experts"
+      },
+      "projects": {
+        "number": "500+",
+        "label": "Successful Projects"
+      },
+      "satisfaction": {
+        "number": "99%",
+        "label": "Client Satisfaction"
+      }
+    }
+  },
+  "Contact": {
+    "title": "Contact Us",
+    "subtitle": "Leave your information and we will get back to you as soon as possible!",
+    "form": {
+      "title": "Send Message",
+      "fields": {
+        "name": "Full Name *",
+        "email": "Email *",
+        "phone": "Phone Number",
+        "company": "Company",
+        "service": "Interested Service",
+        "message": "Message Content *"
+      },
+      "placeholders": {
+        "name": "Enter your full name",
+        "email": "example@email.com",
+        "phone": "0123456789",
+        "company": "Company name",
+        "service": "Select service",
+        "message": "Describe your project or request in detail..."
+      },
+      "services": [
+        "Web Application Development",
+        "Mobile Application Development",
+        "Digital Transformation Consulting",
+        "Security & Cybersecurity",
+        "Artificial Intelligence",
+        "AI & Machine Learning",
+        "Blockchain",
+        "Other"
+      ],
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "successTitle": "Sent Successfully!",
+      "successMessage": "Thank you for contacting us. We will respond as soon as possible."
+    },
+    "info": {
+      "title": "Contact Information",
+      "items": [
+        {
+          "icon": "📍",
+          "title": "Address",
+          "content": "5M Floor, Hei Tower, 1 Nguy Nhu Kon Tum Street, Nhan Chinh Ward, Thanh Xuan District, Hanoi, Vietnam"
+        },
+        { "icon": "📞", "title": "Phone", "content": "+84 342244132" },
+        { "icon": "✉️", "title": "Email", "content": "info@codebank.vn" },
+        { "icon": "🌐", "title": "Website", "content": "www.codebank.vn" },
+        { "icon": "🌐", "title": "Website", "content": "www.codebank.com.vn" }
+      ]
+    },
+    "workingHours": {
+      "title": "Working Hours",
+      "items": ["Mon - Sat: 9:00 - 17:00", "Sunday: Closed"]
+    },
+    "social": {
+      "title": "Follow Us",
+      "items": [
+        { "icon": "📘", "label": "Facebook" },
+        { "icon": "📷", "label": "Instagram" },
+        { "icon": "🐦", "label": "Twitter" },
+        { "icon": "💼", "label": "LinkedIn" }
+      ]
+    }
+  },
+  "Footer": {
+    "company": {
+      "title": "Company",
+      "links": [
+        { "name": "About Us", "href": "#about" },
+        { "name": "Projects", "href": "#projects" },
+        { "name": "Vision", "href": "#vision" },
+        { "name": "Careers", "href": "#" },
+        { "name": "News", "href": "#" }
+      ]
+    },
+    "services": {
+      "title": "Services",
+      "links": [
+        { "name": "Web Development", "href": "#" },
+        { "name": "Mobile Development", "href": "#" },
+        { "name": "Digital Transformation Consulting", "href": "#" },
+        { "name": "Network Security", "href": "#" },
+        { "name": "AI & Machine Learning", "href": "#" }
+      ]
+    },
+    "support": {
+      "title": "Support",
+      "links": [
+        { "name": "Support Center", "href": "#" },
+        { "name": "API Docs", "href": "#" },
+        { "name": "User Guide", "href": "#" },
+        { "name": "Technical Contact", "href": "#contact" },
+        { "name": "FAQ", "href": "#" }
+      ]
+    },
+    "legal": {
+      "links": [
+        { "name": "Privacy Policy", "href": "#" },
+        { "name": "Terms of Use", "href": "#" },
+        { "name": "Cookie Policy", "href": "#" },
+        { "name": "GDPR", "href": "#" }
+      ]
+    },
+    "social": {
+      "links": [
+        { "name": "Facebook", "icon": "📘", "href": "#" },
+        { "name": "Twitter", "icon": "🐦", "href": "#" },
+        { "name": "LinkedIn", "icon": "💼", "href": "#" },
+        { "name": "Instagram", "icon": "📷", "href": "#" },
+        { "name": "YouTube", "icon": "📺", "href": "#" }
+      ]
+    },
+    "newsletter": {
+      "title": "Subscribe to Newsletter",
+      "desc": "Get the latest updates on technology and our projects",
+      "placeholder": "Your email",
+      "button": "Subscribe"
+    },
+    "copyright": "© {{year}} codebank. All rights reserved.",
+    "backToTop": "Back to Top",
+    "companyName": "Code Bank",
+    "companyDesc": "Trusted partner in your digital transformation and sustainable development journey. We are committed to delivering the most optimal technology solutions."
+  },
+  "Hero": {
+    "banners": [
+      {
+        "title": "Discover Breakthroughs",
+        "description": "Ignite the pioneering spirit, leading to breakthrough achievements in modern technology.",
+        "backgroundImage": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+      },
+      {
+        "title": "Unleash Creativity",
+        "description": "Unlock innovation potential and foster creative ideas, bringing breakthrough solutions for the digital age.",
+        "backgroundImage": "https://images.unsplash.com/photo-1516321497487-e288fb19713f"
+      },
+      {
+        "title": "Sustainable Journey",
+        "description": "Accompany sustainable development, delivering eco-friendly technology for a greener planet.",
+        "backgroundImage": "https://images.unsplash.com/photo-1518770660439-4636190af475"
+      },
+      {
+        "title": "Borderless Connection",
+        "description": "Create a strong network between people and technology, expanding cooperation opportunities in the digital era.",
+        "backgroundImage": "https://tuyensinh.uit.edu.vn/sites/default/files/uploads/images/201803/31-12-2017-cong-bo-10-su-kien-cong-nghe-thong-tin-truyen-thong-tieu-bieu-nam-2017-22904cea-details.jpg"
+      }
+    ],
+    "buttons": {
+      "projects": "View Projects",
+      "contact": "Contact"
+    }
+  },
+  "Navigation": {
+    "menuItems": [
+      { "name": "Home", "href": "#home" },
+      { "name": "About Us", "href": "#about" },
+      { "name": "Projects", "href": "#projects" },
+      { "name": "Vision", "href": "#vision" },
+      { "name": "Contact", "href": "#contact" }
+    ],
+    "contactButton": "Contact Now",
+    "languageLabel": "Language:"
+  },
+  "Partners": {
+    "title": "Strategic Partners",
+    "subtitle": "We are proud to collaborate with leading organizations and businesses in Vietnam.",
+    "logos": [
+      {
+        "src": "/logos/VNMB.png",
+        "alt": "Vietnamobile – Vietnam's mobile network operator",
+        "title": "Vietnamobile",
+        "href": "https://www.vietnamobile.com.vn"
+      },
+      {
+        "src": "/logos/VTB.png",
+        "alt": "VietinBank – Vietnam Joint Stock Commercial Bank for Industry and Trade",
+        "title": "VietinBank",
+        "href": "https://www.vietinbank.vn"
+      },
+      {
+        "src": "/logos/HQ.png",
+        "alt": "Vietnam Navy – anchor and laurel wreath symbol",
+        "title": "Vietnam Navy",
+        "href": "https://www.quanhanhuyentinh.vn"
+      },
+      {
+        "src": "/logos/VPB.png",
+        "alt": "VPBank – Vietnam Prosperity Joint Stock Commercial Bank",
+        "title": "VPBank",
+        "href": "https://www.vpbank.com.vn"
+      },
+      {
+        "src": "/logos/VCB.png",
+        "alt": "Vietcombank – Joint Stock Commercial Bank for Foreign Trade of Vietnam",
+        "title": "Vietcombank",
+        "href": "https://www.vietcombank.com.vn"
+      },
+      {
+        "src": "/logos/AB.png",
+        "alt": "Agribank – Vietnam Bank for Agriculture and Rural Development",
+        "title": "Agribank",
+        "href": "https://www.agribank.com.vn"
+      },
+      {
+        "src": "/logos/VT.png",
+        "alt": "Viettel – Vietnam Military Telecommunications Group",
+        "title": "Viettel",
+        "href": "https://www.viettel.com.vn"
+      }
+    ]
+  },
+  "projects": {
+    "portfolio": "Portfolio",
+    "title": "Projects & Products",
+    "subtitle": "Featured",
+    "description": "Discover our successful advanced and innovative technology projects.",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "goToSlide": "Go to slide {{number}}",
+    "viewAll": "View all projects",
+    "showLess": "Show less",
+    "items": [
+      {
+        "id": "1",
+        "title": "Enterprise Management System",
+        "category": "Enterprise Solution",
+        "description": "Developed a comprehensive ERP system for large corporations with over 10,000 employees, integrating HR management, finance, logistics, and real-time reporting.",
+        "technologies": ["React", "Node.js", "PostgreSQL", "Redis"],
+        "duration": "12 months",
+        "team": "15 members",
+        "website": "https://congty.codebank.vn",
+        "results": [
+          "Increased work efficiency by 40%",
+          "Reduced operating costs by 25%",
+          "Integrated with 20+ third-party systems"
+        ]
+      },
+      {
+        "id": "2",
+        "title": "E-commerce Application",
+        "category": "E-commerce Platform",
+        "description": "Built a modern e-commerce platform capable of processing millions of transactions daily, with multi-platform payment integration and intelligent inventory management system.",
+        "technologies": ["Next.js", "TypeScript", "MongoDB", "AWS"],
+        "duration": "8 months",
+        "team": "12 members",
+        "website": "https://tmđt.codebank.vn",
+        "results": [
+          "Increased revenue by 60%",
+          "Improved user experience",
+          "Support for 100,000+ products"
+        ]
+      },
+      {
+        "id": "3",
+        "title": "AI Chatbot System",
+        "category": "Artificial Intelligence",
+        "description": "Developed an intelligent chatbot using AI and Machine Learning to provide 24/7 customer support, integrated with CRM system and capable of learning from interactions.",
+        "technologies": ["Python", "TensorFlow", "NLP", "Docker"],
+        "duration": "6 months",
+        "team": "8 members",
+        "website": "https://tmđt.codebank.vn",
+        "results": [
+          "Reduced response time by 70%",
+          "95% accuracy rate",
+          "Support for 5 languages"
+        ]
+      },
+      {
+        "id": "4",
+        "title": "Corporate Website",
+        "category": "Website",
+        "description": "Designed and developed a professional corporate website with SEO optimization, modern interface, and multi-device compatibility.",
+        "technologies": ["Next.js", "TypeScript", "TailwindCSS"],
+        "duration": "2 months",
+        "team": "5 members",
+        "website": "https://tmđt.codebank.vn",
+        "results": [
+          "Enhanced brand recognition",
+          "Optimized page loading speed",
+          "SEO compliant, easy to manage"
+        ]
+      },
+      {
+        "id": "5",
+        "title": "E-commerce Website",
+        "category": "E-commerce Website",
+        "description": "Developed an online sales website with shopping cart, online payment, product and order management, and shipping integration.",
+        "technologies": ["React", "Node.js", "MongoDB"],
+        "duration": "3 months",
+        "team": "7 members",
+        "results": [
+          "Increased sales revenue",
+          "Automated order management",
+          "Multi-method payment support"
+        ]
+      }
+    ],
+    "detail": {
+      "breadcrumb": {
+        "home": "Home",
+        "projects": "Projects"
+      },
+      "technologiesUsed": "Technologies Used",
+      "outstandingResults": "Outstanding Results",
+      "interestedInProject": "Interested in this project?",
+      "interestedDescription": "Contact us to learn more about how we can help you build similar solutions.",
+      "contactNow": "Contact Now",
+      "viewWebsite": "View Website",
+      "relatedProducts": "Related Products",
+      "viewAllProjects": "View All"
+    }
+  },
+  "Vision": {
+    "title": "Vision & Mission",
+    "description": "Pioneering technology journey",
+    "vision": {
+      "title": "Vision",
+      "desc": "To become a leading technology partner in Vietnam and Southeast Asia, driving digital transformation and sustainable development.",
+      "items": [
+        {
+          "icon": "🚀",
+          "text": "Technology innovation",
+          "color": "bg-blue-500"
+        },
+        {
+          "icon": "🌏",
+          "text": "Regional expansion",
+          "color": "bg-indigo-500"
+        },
+        { "icon": "🏗️", "text": "Tech ecosystem", "color": "bg-purple-500" }
+      ],
+      "stats": [
+        {
+          "year": "2025",
+          "label": "Target year",
+          "color": "bg-blue-50",
+          "textColor": "text-blue-800",
+          "descColor": "text-blue-600"
+        },
+        {
+          "year": "Top 10",
+          "label": "IT company VN",
+          "color": "bg-indigo-50",
+          "textColor": "text-indigo-800",
+          "descColor": "text-indigo-600"
+        }
+      ]
+    },
+    "mission": {
+      "title": "Mission",
+      "desc": "Deliver technology solutions to businesses, optimize efficiency and create sustainable value.",
+      "items": [
+        {
+          "icon": "💡",
+          "text": "Continuous creativity",
+          "color": "bg-blue-500"
+        },
+        {
+          "icon": "✨",
+          "text": "Outstanding quality",
+          "color": "bg-indigo-500"
+        },
+        {
+          "icon": "🌟",
+          "text": "Community development",
+          "color": "bg-purple-500"
+        }
+      ],
+      "stats": [
+        {
+          "label": "Satisfied customers",
+          "value": "98%",
+          "color": "bg-blue-500"
+        },
+        {
+          "label": "Successful projects",
+          "value": "95%",
+          "color": "bg-indigo-500"
+        },
+        { "label": "Growth", "value": "150%", "color": "bg-purple-500" }
+      ]
+    },
+    "values": {
+      "title": "Core Values",
+      "desc": "Corporate culture based on ethics and responsibility",
+      "items": [
+        {
+          "icon": "🏆",
+          "title": "Integrity",
+          "desc": "Transparency and ethics in business",
+          "color": "bg-blue-500"
+        },
+        {
+          "icon": "🤝",
+          "title": "Team Spirit",
+          "desc": "Collaboration for common goals",
+          "color": "bg-indigo-500"
+        },
+        {
+          "icon": "📚",
+          "title": "Continuous Learning",
+          "desc": "Improvement and skill development",
+          "color": "bg-purple-500"
+        }
+      ]
+    },
+    "goals": {
+      "title": "2025 Goals",
+      "desc": "Development milestone",
+      "items": [
+        {
+          "icon": "🏅",
+          "title": "Top 10",
+          "subtitle": "IT company VN",
+          "color": "bg-blue-500"
+        },
+        {
+          "icon": "👥",
+          "title": "1000+",
+          "subtitle": "Customers",
+          "color": "bg-indigo-500"
+        },
+        {
+          "icon": "🌏",
+          "title": "5 Countries",
+          "subtitle": "Expansion",
+          "color": "bg-purple-500"
+        },
+        {
+          "icon": "💰",
+          "title": "100M USD",
+          "subtitle": "Revenue",
+          "color": "bg-teal-500"
+        }
+      ]
+    }
+  }
+}
