@@ -1,33 +1,175 @@
 'use client';
 
-import { notFound } from 'next/navigation';
+import { useState, useEffect } from 'react';
+import { notFound, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
+
+interface LocalizedText {
+  vi: string;
+  en: string;
+}
+
+interface Project {
+  id: string;
+  title: LocalizedText;
+  category: LocalizedText;
+  description: LocalizedText;
+  technologies: string[];
+  duration: LocalizedText;
+  team: LocalizedText;
+  website?: string;
+  results: {
+    vi: string[];
+    en: string[];
+  };
+  image?: string;
+}
 
 interface ProjectDetailClientProps {
   projectId: string;
 }
 
 export default function ProjectDetailClient({ projectId }: ProjectDetailClientProps) {
-  const { t } = useTranslation();
-  
-  // Lấy dữ liệu projects từ i18n
-  const projects = t('projects.items', { returnObjects: true }) as Array<{
-    id: string;
-    title: string;
-    category: string;
-    description: string;
-    technologies: string[];
-    duration: string;
-    team: string;
-    website?: string;
-    results: string[];
-  }>;
-  
-  const project = projects.find(p => p.id === projectId);
-  if (!project) return notFound();
-  
-  const relatedProjects = projects.filter(p => p.id !== projectId).slice(0, 3);
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const [project, setProject] = useState<Project | null>(null);
+  const [relatedProjects, setRelatedProjects] = useState<Project[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [notFoundState, setNotFoundState] = useState(false);
+
+  // Helper function to get localized text
+  const getLocalized = (text: LocalizedText | string): string => {
+    if (typeof text === 'string') return text;
+    return text[i18n.language as 'vi' | 'en'] || text.vi;
+  };
+
+  useEffect(() => {
+    const fetchProject = async () => {
+      try {
+        // Fetch all projects first
+        const res = await fetch('/api/projects');
+        if (res.ok) {
+          const data = await res.json();
+          const projects: Project[] = data.projects || [];
+          const foundProject = projects.find(p => p.id === projectId);
+          
+          if (foundProject) {
+            setProject(foundProject);
+            setRelatedProjects(projects.filter(p => p.id !== projectId).slice(0, 3));
+          } else {
+            // Fallback to locale
+            const localeProjects = t('projects.items', { returnObjects: true }) as Array<{
+              id: string;
+              title: string;
+              category: string;
+              description: string;
+              technologies: string[];
+              duration: string;
+              team: string;
+              website?: string;
+              results: string[];
+              image?: string;
+            }>;
+            const localeProject = localeProjects.find(p => p.id === projectId);
+            
+            if (localeProject) {
+              const convertedProject: Project = {
+                ...localeProject,
+                title: { vi: localeProject.title, en: localeProject.title },
+                category: { vi: localeProject.category, en: localeProject.category },
+                description: { vi: localeProject.description, en: localeProject.description },
+                duration: { vi: localeProject.duration, en: localeProject.duration },
+                team: { vi: localeProject.team, en: localeProject.team },
+                results: { vi: localeProject.results, en: localeProject.results },
+              };
+              setProject(convertedProject);
+              const convertedRelated = localeProjects
+                .filter(p => p.id !== projectId)
+                .slice(0, 3)
+                .map(p => ({
+                  ...p,
+                  title: { vi: p.title, en: p.title },
+                  category: { vi: p.category, en: p.category },
+                  description: { vi: p.description, en: p.description },
+                  duration: { vi: p.duration, en: p.duration },
+                  team: { vi: p.team, en: p.team },
+                  results: { vi: p.results, en: p.results },
+                }));
+              setRelatedProjects(convertedRelated);
+            } else {
+              setNotFoundState(true);
+            }
+          }
+        } else {
+          // Fallback to locale if API fails
+          const localeProjects = t('projects.items', { returnObjects: true }) as Array<{
+            id: string;
+            title: string;
+            category: string;
+            description: string;
+            technologies: string[];
+            duration: string;
+            team: string;
+            website?: string;
+            results: string[];
+            image?: string;
+          }>;
+          const localeProject = localeProjects.find(p => p.id === projectId);
+          
+          if (localeProject) {
+            const convertedProject: Project = {
+              ...localeProject,
+              title: { vi: localeProject.title, en: localeProject.title },
+              category: { vi: localeProject.category, en: localeProject.category },
+              description: { vi: localeProject.description, en: localeProject.description },
+              duration: { vi: localeProject.duration, en: localeProject.duration },
+              team: { vi: localeProject.team, en: localeProject.team },
+              results: { vi: localeProject.results, en: localeProject.results },
+            };
+            setProject(convertedProject);
+            const convertedRelated = localeProjects
+              .filter(p => p.id !== projectId)
+              .slice(0, 3)
+              .map(p => ({
+                ...p,
+                title: { vi: p.title, en: p.title },
+                category: { vi: p.category, en: p.category },
+                description: { vi: p.description, en: p.description },
+                duration: { vi: p.duration, en: p.duration },
+                team: { vi: p.team, en: p.team },
+                results: { vi: p.results, en: p.results },
+              }));
+            setRelatedProjects(convertedRelated);
+          } else {
+            setNotFoundState(true);
+          }
+        }
+      } catch (error) {
+        console.error('Error fetching project:', error);
+        setNotFoundState(true);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchProject();
+  }, [projectId, t]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-200 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Đang tải...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (notFoundState || !project) {
+    return notFound();
+  }
 
   return (
     <>
@@ -51,7 +193,7 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
               {t('projects.detail.breadcrumb.projects')}
             </Link>
             <span className="text-gray-400">/</span>
-            <span className="text-gray-900 font-medium">{project.title}</span>
+            <span className="text-gray-900 font-medium">{getLocalized(project.title)}</span>
           </nav>
 
           {/* Main Content Grid */}
@@ -61,16 +203,29 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
               {/* Hero Card */}
               <div className="bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl overflow-hidden border border-gray-100">
                 <div className="relative h-80 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 flex items-center justify-center overflow-hidden">
-                  <span className="text-9xl relative z-10">💻</span>
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={getLocalized(project.title)}
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                      onError={(e) => {
+                        console.error('Image load error:', project.image);
+                        (e.target as HTMLImageElement).style.display = 'none';
+                      }}
+                    />
+                  ) : (
+                    <span className="text-9xl relative z-10">💻</span>
+                  )}
                 </div>
                 
                 <div className="p-8 md:p-10">
                   <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
-                    {project.title}
+                    {getLocalized(project.title)}
                   </h1>
                   
                   <p className="text-xl text-gray-600 leading-relaxed mb-6">
-                    {project.description}
+                    {getLocalized(project.description)}
                   </p>
 
                   {/* Quick Info Tags */}
@@ -79,21 +234,21 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
                       <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                       </svg>
-                      <span className="font-semibold text-sm">{project.category}</span>
+                      <span className="font-semibold text-sm">{getLocalized(project.category)}</span>
                     </div>
                     
                     <div className="flex items-center px-4 py-2 bg-white border-2 border-gray-200 rounded-full">
                       <svg className="w-4 h-4 mr-2 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
-                      <span className="text-gray-700 font-medium text-sm">{project.duration}</span>
+                      <span className="text-gray-700 font-medium text-sm">{getLocalized(project.duration)}</span>
                     </div>
                     
                     <div className="flex items-center px-4 py-2 bg-white border-2 border-gray-200 rounded-full">
                       <svg className="w-4 h-4 mr-2 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                       </svg>
-                      <span className="text-gray-700 font-medium text-sm">{project.team}</span>
+                      <span className="text-gray-700 font-medium text-sm">{getLocalized(project.team)}</span>
                     </div>
 
                     {project.website && (
@@ -146,7 +301,7 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
                   <h2 className="text-2xl font-bold text-gray-900">{t('projects.detail.outstandingResults')}</h2>
                 </div>
                 <ul className="space-y-4">
-                  {project.results.map((result, idx) => (
+                  {(project.results[i18n.language as 'vi' | 'en'] || project.results.vi).map((result, idx) => (
                     <li key={idx} className="flex items-start group">
                       <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
                         <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -203,15 +358,28 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
                     className="group bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 hover:border-blue-200 transform hover:-translate-y-2"
                   >
                     <div className="h-48 bg-gradient-to-br from-blue-500 via-purple-500 to-pink-500 flex items-center justify-center relative overflow-hidden">
-                      <span className="text-6xl relative z-10 group-hover:scale-110 transition-transform">💻</span>
+                      {p.image ? (
+                        <img
+                          src={p.image}
+                          alt={getLocalized(p.title)}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                          loading="lazy"
+                          onError={(e) => {
+                            console.error('Image load error:', p.image);
+                            (e.target as HTMLImageElement).style.display = 'none';
+                          }}
+                        />
+                      ) : (
+                        <span className="text-6xl relative z-10 group-hover:scale-110 transition-transform">💻</span>
+                      )}
                     </div>
                     
                     <div className="p-6">
                       <h3 className="font-bold text-xl text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
-                        {p.title}
+                        {getLocalized(p.title)}
                       </h3>
                       <p className="text-gray-600 mb-4 line-clamp-2 text-sm leading-relaxed">
-                        {p.description}
+                        {getLocalized(p.description)}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {p.technologies.slice(0, 3).map((tech, idx) => (

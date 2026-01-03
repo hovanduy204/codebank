@@ -88,11 +88,12 @@ const animationVariants = {
 } as const;
 
 interface BannerContentProps {
-  banner: { title: string; description: string; backgroundImage: string };
+  banner: Banner;
   index: number;
+  getLocalized: (text: LocalizedText | string) => string;
 }
 
-const BannerContent = ({ banner, index }: BannerContentProps) => {
+const BannerContent = ({ banner, index, getLocalized }: BannerContentProps) => {
   return (
     <div className="flex flex-col items-center text-center space-y-6">
       <motion.h2
@@ -103,7 +104,7 @@ const BannerContent = ({ banner, index }: BannerContentProps) => {
         exit="exit"
         className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight drop-shadow-lg"
       >
-        {banner.title}
+        {getLocalized(banner.title)}
       </motion.h2>
       <motion.p
         key={`desc-${index}`}
@@ -113,28 +114,106 @@ const BannerContent = ({ banner, index }: BannerContentProps) => {
         exit="exit"
         className="text-base sm:text-lg md:text-xl text-gray-100/90 max-w-3xl leading-relaxed px-6"
       >
-        {banner.description}
+        {getLocalized(banner.description)}
       </motion.p>
     </div>
   );
 };
 
+interface LocalizedText {
+  vi: string;
+  en: string;
+}
+
+interface Banner {
+  id: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  backgroundImage: string;
+  order: number;
+  active: boolean;
+}
+
 export default function Hero() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [currentBannerIndex, setCurrentBannerIndex] = useState(0);
-  // Lấy dữ liệu từ i18n
-  const banners = t("Hero.banners", { returnObjects: true }) as Array<{
-    title: string;
-    description: string;
-    backgroundImage: string;
-  }>;
+  const [banners, setBanners] = useState<Banner[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Fetch banners from API
+  useEffect(() => {
+    const fetchBanners = async () => {
+      try {
+        const res = await fetch('/api/banners');
+        if (res.ok) {
+          const data = await res.json();
+          setBanners(data.banners || []);
+        } else {
+          // Fallback to locale if API fails
+          const localeBanners = t("Hero.banners", { returnObjects: true }) as Array<{
+            title: string;
+            description: string;
+            backgroundImage: string;
+          }>;
+          // Convert locale format to API format
+          const convertedBanners = localeBanners.map((b, idx) => ({
+            id: `locale-${idx}`,
+            title: { vi: b.title, en: b.title },
+            description: { vi: b.description, en: b.description },
+            backgroundImage: b.backgroundImage,
+            order: idx + 1,
+            active: true,
+          }));
+          setBanners(convertedBanners);
+        }
+      } catch (error) {
+        console.error('Error fetching banners:', error);
+        // Fallback to locale
+        const localeBanners = t("Hero.banners", { returnObjects: true }) as Array<{
+          title: string;
+          description: string;
+          backgroundImage: string;
+        }>;
+        const convertedBanners = localeBanners.map((b, idx) => ({
+          id: `locale-${idx}`,
+          title: { vi: b.title, en: b.title },
+          description: { vi: b.description, en: b.description },
+          backgroundImage: b.backgroundImage,
+          order: idx + 1,
+          active: true,
+        }));
+        setBanners(convertedBanners);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchBanners();
+  }, [t]);
+
+  // Helper function to get localized text
+  const getLocalized = (text: LocalizedText | string): string => {
+    if (typeof text === 'string') return text;
+    return text[i18n.language as 'vi' | 'en'] || text.vi;
+  };
 
   useEffect(() => {
+    if (banners.length === 0) return;
+    
     const interval = setInterval(() => {
       setCurrentBannerIndex((prev) => (prev + 1) % banners.length);
     }, 7000);
     return () => clearInterval(interval);
-  }, []);
+  }, [banners.length]);
+
+  // Don't render if no banners
+  if (isLoading || banners.length === 0) {
+    return (
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gray-900">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white"></div>
+      </section>
+    );
+  }
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -156,7 +235,7 @@ export default function Hero() {
           key={`bg-${currentBannerIndex}`}
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url(${banners[currentBannerIndex].backgroundImage})`,
+            backgroundImage: `url(${banners[currentBannerIndex]?.backgroundImage || ''})`,
           }}
           variants={animationVariants.background}
           initial="initial"
@@ -169,11 +248,14 @@ export default function Hero() {
       <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="min-h-[300px] sm:min-h-[340px] md:min-h-[380px] flex items-center justify-center mb-14">
           <AnimatePresence mode="wait">
-            <BannerContent
-              key={`content-${currentBannerIndex}`}
-              banner={banners[currentBannerIndex]}
-              index={currentBannerIndex}
-            />
+            {banners[currentBannerIndex] && (
+              <BannerContent
+                key={`content-${currentBannerIndex}`}
+                banner={banners[currentBannerIndex]}
+                index={currentBannerIndex}
+                getLocalized={getLocalized}
+              />
+            )}
           </AnimatePresence>
         </div>
         <motion.div

@@ -4,10 +4,26 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
+interface StatItem {
+  number: string;
+  label: {
+    vi: string;
+    en: string;
+  };
+}
+
+interface Stats {
+  experience: StatItem;
+  experts: StatItem;
+  projects: StatItem;
+  satisfaction: StatItem;
+}
+
 export default function About() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [activeSlide, setActiveSlide] = useState(0);
   const [isInteracting, setIsInteracting] = useState(false);
+  const [stats, setStats] = useState<Stats | null>(null);
 
   const slidesConfig = [
     {
@@ -44,7 +60,26 @@ export default function About() {
     return url;
   };
 
-  const statsConfig = ['experience', 'experts', 'projects', 'satisfaction'];
+  const statsConfig = ['experience', 'experts', 'projects', 'satisfaction'] as const;
+
+  // Fetch stats from API
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const res = await fetch('/api/stats');
+        if (res.ok) {
+          const data = await res.json();
+          setStats(data.stats);
+        }
+      } catch (error) {
+        console.error('Error fetching stats:', error);
+        // Fallback to locale if API fails
+        setStats(null);
+      }
+    };
+
+    fetchStats();
+  }, []);
 
   // Auto slide, dừng khi tương tác
   useEffect(() => {
@@ -225,22 +260,30 @@ export default function About() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
-          {statsConfig.map((statKey, index) => (
-            <motion.div
-              key={statKey}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.2 }}
-              className="text-center"
-            >
-              <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-blue-600 mb-2">
-                {t(`About.stats.${statKey}.number`)}
-              </div>
-              <div className="text-gray-600 text-sm sm:text-base">
-                {t(`About.stats.${statKey}.label`)}
-              </div>
-            </motion.div>
-          ))}
+          {statsConfig.map((statKey, index) => {
+            // Use stats from API if available, otherwise fallback to locale
+            const statNumber = stats?.[statKey]?.number || t(`About.stats.${statKey}.number`);
+            const statLabel = stats?.[statKey]?.label 
+              ? stats[statKey].label[i18n.language as 'vi' | 'en'] || stats[statKey].label.vi
+              : t(`About.stats.${statKey}.label`);
+
+            return (
+              <motion.div
+                key={statKey}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.2 }}
+                className="text-center"
+              >
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-blue-600 mb-2">
+                  {statNumber}
+                </div>
+                <div className="text-gray-600 text-sm sm:text-base">
+                  {statLabel}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
 

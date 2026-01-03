@@ -4,22 +4,107 @@ import { useState, useCallback, useEffect } from 'react';
 import Link from 'next/link';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import { ChevronLeft, ChevronRight, ArrowRight, Clock, Users, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, Clock, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+interface LocalizedText {
+  vi: string;
+  en: string;
+}
+
+interface Project {
+  id: string;
+  title: LocalizedText;
+  category: LocalizedText;
+  description: LocalizedText;
+  technologies: string[];
+  duration: LocalizedText;
+  team: LocalizedText;
+  website?: string;
+  results: {
+    vi: string[];
+    en: string[];
+  };
+  image?: string;
+}
+
 export default function Projects() {
-  const { t } = useTranslation();
-  const projects = t('projects.items', { returnObjects: true }) as Array<{
-    id: string;
-    title: string;
-    category: string;
-    description: string;
-    technologies: string[];
-    duration: string;
-    team: string;
-    website?: string;
-    results: string[];
-  }>;
+  const { t, i18n } = useTranslation();
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Fetch projects from API
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        const res = await fetch('/api/projects');
+        if (res.ok) {
+          const data = await res.json();
+          setProjects(data.projects || []);
+        } else {
+          // Fallback to locale if API fails
+          const localeProjects = t('projects.items', { returnObjects: true }) as Array<{
+            id: string;
+            title: string;
+            category: string;
+            description: string;
+            technologies: string[];
+            duration: string;
+            team: string;
+            website?: string;
+            results: string[];
+            image?: string;
+          }>;
+          // Convert locale format to API format
+          const convertedProjects = localeProjects.map(p => ({
+            ...p,
+            title: { vi: p.title, en: p.title },
+            category: { vi: p.category, en: p.category },
+            description: { vi: p.description, en: p.description },
+            duration: { vi: p.duration, en: p.duration },
+            team: { vi: p.team, en: p.team },
+            results: { vi: p.results, en: p.results },
+          }));
+          setProjects(convertedProjects);
+        }
+      } catch (error) {
+        console.error('Error fetching projects:', error);
+        // Fallback to locale
+        const localeProjects = t('projects.items', { returnObjects: true }) as Array<{
+          id: string;
+          title: string;
+          category: string;
+          description: string;
+          technologies: string[];
+          duration: string;
+          team: string;
+          website?: string;
+          results: string[];
+          image?: string;
+        }>;
+        const convertedProjects = localeProjects.map(p => ({
+          ...p,
+          title: { vi: p.title, en: p.title },
+          category: { vi: p.category, en: p.category },
+          description: { vi: p.description, en: p.description },
+          duration: { vi: p.duration, en: p.duration },
+          team: { vi: p.team, en: p.team },
+          results: { vi: p.results, en: p.results },
+        }));
+        setProjects(convertedProjects);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchProjects();
+  }, [t]);
+
+  // Helper function to get localized text
+  const getLocalized = (text: LocalizedText | string): string => {
+    if (typeof text === 'string') return text;
+    return text[i18n.language as 'vi' | 'en'] || text.vi;
+  };
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
@@ -80,10 +165,7 @@ export default function Projects() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Section */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-100 rounded-full mb-4 shadow-sm">
-            <Sparkles className="w-4 h-4 text-blue-600" />
-            <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">{t('projects.portfolio')}</span>
-          </div>
+            
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3 tracking-tight">
             {t('projects.title')}
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
@@ -140,13 +222,31 @@ export default function Projects() {
                       <div className="relative bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 active:scale-98 border border-gray-100">
                         {/* Image Container */}
                         <div className="relative h-48 bg-gradient-to-br from-blue-500 to-purple-500 overflow-hidden">
-                          <div className="absolute inset-0 bg-black bg-opacity-0 group-active:bg-opacity-20 transition-all duration-300"></div>
-                          <div className="absolute inset-0 flex items-center justify-center transform group-active:scale-105 transition-transform duration-300">
-                            <span className="text-6xl opacity-70">💻</span>
-                          </div>
+                          {project.image ? (
+                            <>
+                              <img
+                                src={project.image}
+                                alt={getLocalized(project.title)}
+                                className="w-full h-full object-cover group-active:scale-105 transition-transform duration-300"
+                                loading="lazy"
+                                onError={(e) => {
+                                  console.error('Image load error:', project.image);
+                                  (e.target as HTMLImageElement).style.display = 'none';
+                                }}
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 group-active:bg-opacity-20 transition-all duration-300 pointer-events-none"></div>
+                            </>
+                          ) : (
+                            <>
+                              <div className="absolute inset-0 bg-black bg-opacity-0 group-active:bg-opacity-20 transition-all duration-300"></div>
+                              <div className="absolute inset-0 flex items-center justify-center transform group-active:scale-105 transition-transform duration-300">
+                                <span className="text-6xl opacity-70">💻</span>
+                              </div>
+                            </>
+                          )}
                           <div className="absolute top-3 left-3">
                             <span className="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-blue-600 text-xs font-semibold rounded-full shadow-sm">
-                              {project.category}
+                              {getLocalized(project.category)}
                             </span>
                           </div>
                           <div className="absolute bottom-3 right-3 opacity-0 group-active:opacity-100 transform translate-y-2 group-active:translate-y-0 transition-all duration-300">
@@ -159,10 +259,10 @@ export default function Projects() {
                         {/* Content */}
                         <div className="p-5">
                           <h3 className="text-lg font-bold text-gray-900 mb-2 group-active:text-blue-600 transition-colors duration-300 line-clamp-1">
-                            {project.title}
+                            {getLocalized(project.title)}
                           </h3>
                           <p className="text-gray-600 text-sm mb-3 line-clamp-1 leading-relaxed">
-                            {project.description}
+                            {getLocalized(project.description)}
                           </p>
                           <div className="flex flex-wrap gap-1.5 mb-3">
                             {project.technologies.slice(0, 2).map((tech, techIndex) => (
@@ -182,11 +282,11 @@ export default function Projects() {
                           <div className="flex items-center justify-between pt-3 border-t border-gray-100 text-xs text-gray-500">
                             <div className="flex items-center gap-1">
                               <Clock className="w-3.5 h-3.5" />
-                              <span>{project.duration}</span>
+                              <span>{getLocalized(project.duration)}</span>
                             </div>
                             <div className="flex items-center gap-1">
                               <Users className="w-3.5 h-3.5" />
-                              <span>{project.team}</span>
+                              <span>{getLocalized(project.team)}</span>
                             </div>
                           </div>
                         </div>
@@ -218,11 +318,14 @@ export default function Projects() {
           <div className="text-center mt-10">
             <button
               onClick={toggleShowAll}
-              className="relative px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full active:scale-95 transition-all duration-300 shadow-md hover:shadow-lg"
+              className="relative px-6 py-3 bg-blue-600 text-white font-semibold rounded-full active:scale-95 transition-all duration-300 shadow-md hover:shadow-lg hover:bg-blue-700"
             >
               <span className="flex items-center gap-1.5">
                 {t('projects.viewAll')}
-                <ArrowRight className="w-4 h-4" />
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="10" fill="#0068FF"/>
+                  <path d="M8 7h8v2h-5v2h5v2h-5v2h5v2H8V7z" fill="white"/>
+                </svg>
               </span>
             </button>
           </div>
@@ -247,13 +350,31 @@ export default function Projects() {
               <Link key={project.id} href={`/projects/${project.id}`} className="group block">
                 <div className="relative bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 active:scale-98 border border-gray-100">
                   <div className="relative h-48 bg-gradient-to-br from-blue-500 to-purple-500 overflow-hidden">
-                    <div className="absolute inset-0 bg-black bg-opacity-0 group-active:bg-opacity-20 transition-all duration-300"></div>
-                    <div className="absolute inset-0 flex items-center justify-center transform group-active:scale-105 transition-transform duration-300">
-                      <span className="text-6xl opacity-70">💻</span>
-                    </div>
+                    {project.image ? (
+                      <>
+                        <img
+                          src={project.image}
+                          alt={getLocalized(project.title)}
+                          className="w-full h-full object-cover group-active:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                          onError={(e) => {
+                            console.error('Image load error:', project.image);
+                            (e.target as HTMLImageElement).style.display = 'none';
+                          }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 group-active:bg-opacity-20 transition-all duration-300 pointer-events-none"></div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="absolute inset-0 bg-black bg-opacity-0 group-active:bg-opacity-20 transition-all duration-300"></div>
+                        <div className="absolute inset-0 flex items-center justify-center transform group-active:scale-105 transition-transform duration-300">
+                          <span className="text-6xl opacity-70">💻</span>
+                        </div>
+                      </>
+                    )}
                     <div className="absolute top-3 left-3">
                       <span className="px-2.5 py-1 bg-white/90 backdrop-blur-sm text-blue-600 text-xs font-semibold rounded-full shadow-sm">
-                        {project.category}
+                        {getLocalized(project.category)}
                       </span>
                     </div>
                     <div className="absolute bottom-3 right-3 opacity-0 group-active:opacity-100 transform translate-y-2 group-active:translate-y-0 transition-all duration-300">
@@ -264,10 +385,10 @@ export default function Projects() {
                   </div>
                   <div className="p-5">
                     <h3 className="text-lg font-bold text-gray-900 mb-2 group-active:text-blue-600 transition-colors duration-300">
-                      {project.title}
+                      {getLocalized(project.title)}
                     </h3>
                     <p className="text-gray-600 text-sm mb-3 line-clamp-1 leading-relaxed">
-                      {project.description}
+                      {getLocalized(project.description)}
                     </p>
                     <div className="flex flex-wrap gap-1.5 mb-3">
                       {project.technologies.slice(0, 2).map((tech, techIndex) => (
@@ -287,11 +408,11 @@ export default function Projects() {
                     <div className="flex items-center justify-between pt-3 border-t border-gray-100 text-xs text-gray-500">
                       <div className="flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
-                        <span>{project.duration}</span>
+                        <span>{getLocalized(project.duration)}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <Users className="w-3.5 h-3.5" />
-                        <span>{project.team}</span>
+                        <span>{getLocalized(project.team)}</span>
                       </div>
                     </div>
                   </div>

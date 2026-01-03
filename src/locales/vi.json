@@ -4,12 +4,12 @@
     "Liên hệ ngay": "Liên hệ ngay"
   },
   "About": {
-    "title": "Về Code Bank",
+    "title": "Về IntSoft",
     "subtitle": "Chúng tôi là đối tác tin cậy trong hành trình chuyển đổi số và phát triển bền vững",
     "slides": {
       "aboutCodeBank": {
-        "title": "Về Code Bank",
-        "description": "Code Bank là công ty công nghệ hàng đầu chuyên về phát triển phần mềm, tư vấn chuyển đổi số và cung cấp giải pháp công nghệ toàn diện. Với đội ngũ chuyên gia giàu kinh nghiệm, chúng tôi cam kết mang đến những giải pháp tối ưu nhất cho khách hàng.",
+        "title": "Về IntSoft",
+        "description": "IntSoft là công ty công nghệ hàng đầu chuyên về phát triển phần mềm, tư vấn chuyển đổi số và cung cấp giải pháp công nghệ toàn diện. Với đội ngũ chuyên gia giàu kinh nghiệm, chúng tôi cam kết mang đến những giải pháp tối ưu nhất cho khách hàng.",
         "features": [
           "Hơn 10 năm kinh nghiệm trong lĩnh vực IT",
           "Đội ngũ hơn 100+ chuyên gia công nghệ",
@@ -29,7 +29,7 @@
       },
       "coreValues": {
         "title": "Giá trị cốt lõi",
-        "description": "Code Bank xây dựng văn hóa doanh nghiệp dựa trên những giá trị cốt lõi, tạo nền tảng vững chắc cho sự phát triển bền vững và lâu dài.",
+        "description": "IntSoft xây dựng văn hóa doanh nghiệp dựa trên những giá trị cốt lõi, tạo nền tảng vững chắc cho sự phát triển bền vững và lâu dài.",
         "features": [
           "Sáng tạo và đổi mới không ngừng",
           "Chất lượng và uy tín hàng đầu",
@@ -91,7 +91,8 @@
       "submit": "Gửi Tin Nhắn",
       "submitting": "Đang gửi...",
       "successTitle": "Gửi Thành Công!",
-      "successMessage": "Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm nhất có thể."
+      "successMessage": "Cảm ơn bạn đã liên hệ. Chúng tôi sẽ phản hồi sớm nhất có thể.",
+      "errorMessage": "Đã có lỗi xảy ra. Vui lòng thử lại sau."
     },
     "info": {
       "title": "Thông Tin Liên Hệ",
@@ -99,12 +100,11 @@
         {
           "icon": "📍",
           "title": "Địa chỉ",
-          "content": "Tầng 5M, Tòa Hei Tower, số 1 Đường Ngụy Như Kon Tum, Phường Nhân Chính, Quận Thanh Xuân, Thành phố Hà Nội, Việt Nam"
+          "content": "Số 43 LK27, Khu đô thị HUD Vân Canh, xã Sơn Đồng, thành phố Hà Nội, Việt Nam."
         },
-        { "icon": "📞", "title": "Điện thoại", "content": "+84 342244132" },
-        { "icon": "✉️", "title": "Email", "content": "info@codebank.vn" },
-        { "icon": "🌐", "title": "Website", "content": "www.conbank.vn" },
-        { "icon": "🌐", "title": "Website", "content": "www.conbank.com.vn" }
+        { "icon": "📞", "title": "Điện thoại", "content": "(+84) 342 244 132" },
+        { "icon": "✉️", "title": "Email", "content": "hovanduy1104@gmail.com" },
+        { "icon": "🌐", "title": "Website", "content": "www.codebank.vn" }
       ]
     },
     "workingHours": {
@@ -175,9 +175,9 @@
       "placeholder": "Email của bạn",
       "button": "Đăng ký"
     },
-    "copyright": "© {{year}} codebank. Tất cả quyền được bảo lưu.",
+    "copyright": "© {{year}} intsoft. Tất cả quyền được bảo lưu.",
     "backToTop": "Lên đầu trang",
-    "companyName": "Code Bank",
+    "companyName": "IntSoft",
     "companyDesc": "Đối tác tin cậy trong hành trình chuyển đổi số và phát triển bền vững. Chúng tôi cam kết mang đến những giải pháp công nghệ tối ưu nhất."
   },
   "Hero": {
@@ -286,7 +286,8 @@
         "technologies": ["React", "Node.js", "PostgreSQL", "Redis"],
         "duration": "12 tháng",
         "team": "15 thành viên",
-        "website": "https://congty.codebank.vn",
+        "website": "https://congty.intsoft.vn",
+        "image": "/projects/hethong.jpg",
         "results": [
           "Tăng hiệu suất làm việc 40%",
           "Giảm chi phí vận hành 25%",
@@ -301,7 +302,8 @@
         "technologies": ["Next.js", "TypeScript", "MongoDB", "AWS"],
         "duration": "8 tháng",
         "team": "12 thành viên",
-        "website": "https://tmđt.codebank.vn",
+        "website": "https://tmđt.intsoft.vn",
+        "image": "/projects/thitruong.jpg",
         "results": [
           "Tăng doanh thu 60%",
           "Cải thiện trải nghiệm người dùng",
@@ -316,7 +318,8 @@
         "technologies": ["Python", "TensorFlow", "NLP", "Docker"],
         "duration": "6 tháng",
         "team": "8 thành viên",
-        "website": "https://tmđt.codebank.vn",
+        "website": "https://tmđt.intsoft.vn",
+        "image": "/projects/chatbot.webp",
         "results": [
           "Giảm 70% thời gian phản hồi",
           "Độ chính xác 95%",
@@ -332,6 +335,7 @@
         "duration": "2 tháng",
         "team": "5 thành viên",
         "website": "https://tmđt.codebak.vn",
+        "image": "/projects/congty.jpg",
         "results": [
           "Tăng nhận diện thương hiệu",
           "Tối ưu tốc độ tải trang",
@@ -346,6 +350,7 @@
         "technologies": ["React", "Node.js", "MongoDB"],
         "duration": "3 tháng",
         "team": "7 thành viên",
+        "image": "/projects/thuongmai.jpg",
         "results": [
           "Tăng doanh số bán hàng",
           "Quản lý đơn hàng tự động",
@@ -460,33 +465,84 @@
     },
     "goals": {
       "title": "Mục Tiêu 2025",
-      "desc": "Cột mốc phát triển",
+      "desc": "Định hướng phát triển và đột phá trong năm tới",
       "items": [
         {
-          "icon": "🏅",
-          "title": "Top 10",
-          "subtitle": "Công ty IT VN",
-          "color": "bg-blue-500"
+          "icon": "🚀",
+          "title": "Tăng trưởng",
+          "subtitle": "200% doanh thu",
+          "description": "Mở rộng quy mô kinh doanh và tăng cường năng lực cạnh tranh thông qua việc đầu tư vào các lĩnh vực then chốt, tối ưu hóa quy trình và nâng cao hiệu quả hoạt động.",
+          "color": "bg-blue-600",
+          "shadow": "shadow-blue-600/30",
+          "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop"
         },
         {
-          "icon": "👥",
-          "title": "1000+",
-          "subtitle": "Khách hàng",
-          "color": "bg-indigo-500"
+          "icon": "🌟",
+          "title": "Đổi mới",
+          "subtitle": "10+ sản phẩm mới",
+          "description": "Nghiên cứu và phát triển các giải pháp công nghệ tiên tiến, cho ra mắt nhiều sản phẩm và dịch vụ đột phá với tầm nhìn dài hạn, tích hợp công nghệ mới nhất.",
+          "color": "bg-blue-500",
+          "shadow": "shadow-blue-500/30",
+          "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop"
         },
         {
-          "icon": "🌏",
-          "title": "5 Quốc Gia",
-          "subtitle": "Mở rộng",
-          "color": "bg-purple-500"
+          "icon": "🌍",
+          "title": "Mở rộng",
+          "subtitle": "5 thị trường mới",
+          "description": "Chinh phục các thị trường quốc tế và xây dựng mạng lưới toàn cầu vững chắc thông qua việc nghiên cứu kỹ lưỡng từng thị trường và hợp tác với các đối tác địa phương uy tín.",
+          "color": "bg-blue-700",
+          "shadow": "shadow-blue-700/30",
+          "image": "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=600&h=400&fit=crop"
         },
         {
-          "icon": "💰",
-          "title": "100M USD",
-          "subtitle": "Doanh thu",
-          "color": "bg-teal-500"
+          "icon": "💎",
+          "title": "Chất lượng",
+          "subtitle": "99.9% hài lòng",
+          "description": "Cam kết mang đến trải nghiệm hoàn hảo cho mọi khách hàng thông qua việc không ngừng cải thiện chất lượng sản phẩm, dịch vụ với tiêu chuẩn cao nhất từ thiết kế đến triển khai.",
+          "color": "bg-blue-800",
+          "shadow": "shadow-blue-800/30",
+          "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop"
         }
-      ]
+      ],
+      "cta": {
+        "title": "Cùng chúng tôi kiến tạo tương lai",
+        "description": "Hành trình đổi mới và phát triển bắt đầu từ hôm nay. Hãy là một phần của câu chuyện thành công!",
+        "contactButton": "Liên hệ ngay",
+        "projectsButton": "Xem dự án"
+      }
     }
+  },
+  "Login": {
+    "title": "Đăng Nhập",
+    "subtitle": "Đăng nhập để quản lý liên hệ",
+    "username": "Tên đăng nhập",
+    "usernamePlaceholder": "Tên đăng nhập",
+    "password": "Mật khẩu",
+    "passwordPlaceholder": "Mật khẩu",
+    "submit": "Đăng nhập",
+    "loggingIn": "Đang đăng nhập...",
+    "error": "Tên đăng nhập hoặc mật khẩu không đúng",
+    "serverError": "Lỗi kết nối. Vui lòng thử lại sau.",
+    "backToHome": "← Quay về trang chủ"
+  },
+  "Admin": {
+    "title": "Quản Lý Liên Hệ",
+    "subtitle": "Danh sách người đã liên hệ",
+    "loading": "Đang tải...",
+    "logout": "Đăng xuất",
+    "backToHome": "Về trang chủ",
+    "noContacts": "Chưa có liên hệ nào",
+    "selectContact": "Chọn một liên hệ để xem chi tiết",
+    "contactDetails": "Chi tiết liên hệ",
+    "name": "Họ và tên",
+    "email": "Email",
+    "phone": "Số điện thoại",
+    "company": "Công ty",
+    "service": "Dịch vụ quan tâm",
+    "message": "Nội dung tin nhắn",
+    "createdAt": "Ngày gửi",
+    "delete": "Xóa",
+    "confirmDelete": "Bạn có chắc chắn muốn xóa liên hệ này?",
+    "deleteError": "Không thể xóa liên hệ. Vui lòng thử lại."
   }
 }

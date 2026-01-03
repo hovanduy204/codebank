@@ -1,0 +1,68 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslation } from "react-i18next";
+
+export default function AdminNavigation() {
+  const { t } = useTranslation();
+  const pathname = usePathname();
+
+  const navItems = [
+    {
+      href: "/admin",
+      label: "Dashboard",
+      icon: "🏠",
+    },
+    {
+      href: "/admin/stats",
+      label: "Quản lý Số liệu",
+      icon: "📊",
+    },
+    {
+      href: "/admin/banners",
+      label: "Quản lý Banner",
+      icon: "🖼️",
+    },
+    {
+      href: "/admin/projects",
+      label: "Quản lý Dự án",
+      icon: "💼",
+    },
+    {
+      href: "/admin/contacts",
+      label: "Quản lý Liên hệ",
+      icon: "✉️",
+    },
+  ];
+
+  return (
+    <nav className="bg-white shadow-sm border-b border-gray-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex space-x-1">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`
+                  px-4 py-3 text-sm font-medium transition-colors relative
+                  ${
+                    isActive
+                      ? "text-blue-600 border-b-2 border-blue-600"
+                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                  }
+                `}
+              >
+                <span className="mr-2">{item.icon}</span>
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </nav>
+  );
+}
+

@@ -9,6 +9,12 @@ export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
+  // Logo size configuration - dễ dàng thay đổi kích thước logo
+  const logoSize = {
+    width: "w-40", // Thay đổi: w-12, w-14, w-16, w-20, w-24, w-28, w-32, w-40 hoặc w-[số]px
+    height: "h-24", // Thay đổi: h-12, h-14, h-16, h-20, h-24 hoặc h-[số]px
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -42,7 +48,7 @@ export default function Navigation() {
           {/* Logo */}
           <div className="flex items-center">
             <div className="flex items-center">
-              <div className="w-25 h-16 rounded-full overflow-hidden mr-3">
+              <div className={`${logoSize.width} ${logoSize.height} rounded-full overflow-hidden mr-3`}>
                 <img
                   src="/logos/CB.png"
                   alt="Your Logo"
@@ -66,7 +72,10 @@ export default function Navigation() {
               </button>
             ))}
             <LanguageSwitcher />
-            <button className="px-6 py-2 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 cursor-pointer">
+            <button 
+              onClick={() => scrollToSection("#contact")}
+              className="px-6 py-2 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 transition-all duration-300 transform hover:scale-105 cursor-pointer"
+            >
               {t("Navigation.contactButton")}
             </button>
           </div>
@@ -124,7 +133,10 @@ export default function Navigation() {
                 </span>
                 <LanguageSwitcher />
               </div>
-              <button className="w-full mt-4 px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all duration-300 cursor-pointer">
+              <button 
+                onClick={() => scrollToSection("#contact")}
+                className="w-full mt-4 px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-all duration-300 cursor-pointer"
+              >
                 {t("Navigation.contactButton")}
               </button>
             </div>

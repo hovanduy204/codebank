@@ -4,12 +4,12 @@
     "Liên hệ ngay": "Contact Now"
   },
   "About": {
-    "title": "About Code Bank",
+    "title": "About IntSoft",
     "subtitle": "We are a trusted partner in your digital transformation and sustainable development journey",
     "slides": {
       "aboutCodeBank": {
-        "title": "About Code Bank",
-        "description": "Code Bank is a leading technology company specializing in software development, digital transformation consulting, and comprehensive technology solutions. With a team of experienced experts, we are committed to delivering the most optimal solutions for our clients.",
+        "title": "About IntSoft",
+        "description": "IntSoft is a leading technology company specializing in software development, digital transformation consulting, and comprehensive technology solutions. With a team of experienced experts, we are committed to delivering the most optimal solutions for our clients.",
         "features": [
           "Over 10 years of experience in IT field",
           "Team of 100+ technology experts",
@@ -29,7 +29,7 @@
       },
       "coreValues": {
         "title": "Core Values",
-        "description": "Code Bank builds corporate culture based on core values, creating a solid foundation for sustainable and long-term development.",
+        "description": "IntSoft builds corporate culture based on core values, creating a solid foundation for sustainable and long-term development.",
         "features": [
           "Continuous innovation and creativity",
           "Leading quality and reputation",
@@ -91,7 +91,8 @@
       "submit": "Send Message",
       "submitting": "Sending...",
       "successTitle": "Sent Successfully!",
-      "successMessage": "Thank you for contacting us. We will respond as soon as possible."
+      "successMessage": "Thank you for contacting us. We will respond as soon as possible.",
+      "errorMessage": "An error occurred. Please try again later."
     },
     "info": {
       "title": "Contact Information",
@@ -99,12 +100,12 @@
         {
           "icon": "📍",
           "title": "Address",
-          "content": "5M Floor, Hei Tower, 1 Nguy Nhu Kon Tum Street, Nhan Chinh Ward, Thanh Xuan District, Hanoi, Vietnam"
+          "content": "No. 43 LK27, HUD Van Canh Urban Area, Son Dong Commune, Hanoi City, Vietnam."
         },
-        { "icon": "📞", "title": "Phone", "content": "+84 342244132" },
-        { "icon": "✉️", "title": "Email", "content": "info@codebank.vn" },
-        { "icon": "🌐", "title": "Website", "content": "www.codebank.vn" },
-        { "icon": "🌐", "title": "Website", "content": "www.codebank.com.vn" }
+        { "icon": "📞", "title": "Phone", "content": "(+84) 342 244 132" },
+        { "icon": "✉️", "title": "Email", "content": "hovanduy1104@gmail.com" },
+        { "icon": "🌐", "title": "Website", "content": "www.codebank.vn" }
+
       ]
     },
     "workingHours": {
@@ -175,9 +176,9 @@
       "placeholder": "Your email",
       "button": "Subscribe"
     },
-    "copyright": "© {{year}} codebank. All rights reserved.",
+    "copyright": "© {{year}} intsoft. All rights reserved.",
     "backToTop": "Back to Top",
-    "companyName": "Code Bank",
+    "companyName": "IntSoft",
     "companyDesc": "Trusted partner in your digital transformation and sustainable development journey. We are committed to delivering the most optimal technology solutions."
   },
   "Hero": {
@@ -286,7 +287,8 @@
         "technologies": ["React", "Node.js", "PostgreSQL", "Redis"],
         "duration": "12 months",
         "team": "15 members",
-        "website": "https://congty.codebank.vn",
+        "website": "https://congty.intsoft.vn",
+        "image": "/projects/hethong.jpg",
         "results": [
           "Increased work efficiency by 40%",
           "Reduced operating costs by 25%",
@@ -301,7 +303,8 @@
         "technologies": ["Next.js", "TypeScript", "MongoDB", "AWS"],
         "duration": "8 months",
         "team": "12 members",
-        "website": "https://tmđt.codebank.vn",
+        "website": "https://tmđt.intsoft.vn",
+        "image": "/projects/thitruong.jpg",
         "results": [
           "Increased revenue by 60%",
           "Improved user experience",
@@ -316,7 +319,8 @@
         "technologies": ["Python", "TensorFlow", "NLP", "Docker"],
         "duration": "6 months",
         "team": "8 members",
-        "website": "https://tmđt.codebank.vn",
+        "website": "https://tmđt.intsoft.vn",
+        "image": "/projects/chatbot.webp",
         "results": [
           "Reduced response time by 70%",
           "95% accuracy rate",
@@ -331,7 +335,8 @@
         "technologies": ["Next.js", "TypeScript", "TailwindCSS"],
         "duration": "2 months",
         "team": "5 members",
-        "website": "https://tmđt.codebank.vn",
+        "website": "https://tmđt.intsoft.vn",
+        "image": "/projects/congty.jpg",
         "results": [
           "Enhanced brand recognition",
           "Optimized page loading speed",
@@ -346,6 +351,7 @@
         "technologies": ["React", "Node.js", "MongoDB"],
         "duration": "3 months",
         "team": "7 members",
+        "image": "/projects/thuongmai.jpg",
         "results": [
           "Increased sales revenue",
           "Automated order management",
@@ -464,33 +470,84 @@
     },
     "goals": {
       "title": "2025 Goals",
-      "desc": "Development milestone",
+      "desc": "Development direction and breakthrough in the coming year",
       "items": [
         {
-          "icon": "🏅",
-          "title": "Top 10",
-          "subtitle": "IT company VN",
-          "color": "bg-blue-500"
+          "icon": "🚀",
+          "title": "Growth",
+          "subtitle": "200% revenue",
+          "description": "Expand business scale and enhance competitiveness through investment in key areas, process optimization and operational efficiency improvement.",
+          "color": "bg-blue-600",
+          "shadow": "shadow-blue-600/30",
+          "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop"
         },
         {
-          "icon": "👥",
-          "title": "1000+",
-          "subtitle": "Customers",
-          "color": "bg-indigo-500"
+          "icon": "🌟",
+          "title": "Innovation",
+          "subtitle": "10+ new products",
+          "description": "Research and develop advanced technology solutions, launch breakthrough products and services with long-term vision, integrating the latest technology.",
+          "color": "bg-blue-500",
+          "shadow": "shadow-blue-500/30",
+          "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop"
         },
         {
-          "icon": "🌏",
-          "title": "5 Countries",
-          "subtitle": "Expansion",
-          "color": "bg-purple-500"
+          "icon": "🌍",
+          "title": "Expansion",
+          "subtitle": "5 new markets",
+          "description": "Conquer international markets and build a strong global network through thorough research of each market and cooperation with reputable local partners.",
+          "color": "bg-blue-700",
+          "shadow": "shadow-blue-700/30",
+          "image": "https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=600&h=400&fit=crop"
         },
         {
-          "icon": "💰",
-          "title": "100M USD",
-          "subtitle": "Revenue",
-          "color": "bg-teal-500"
+          "icon": "💎",
+          "title": "Quality",
+          "subtitle": "99.9% satisfaction",
+          "description": "Commit to delivering perfect experiences for every customer through continuous improvement of product and service quality with the highest standards from design to deployment.",
+          "color": "bg-blue-800",
+          "shadow": "shadow-blue-800/30",
+          "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=400&fit=crop"
         }
-      ]
+      ],
+      "cta": {
+        "title": "Build the future with us",
+        "description": "The journey of innovation and development starts today. Be part of the success story!",
+        "contactButton": "Contact now",
+        "projectsButton": "View projects"
+      }
     }
+  },
+  "Login": {
+    "title": "Login",
+    "subtitle": "Login to manage contacts",
+    "username": "Username",
+    "usernamePlaceholder": "Username",
+    "password": "Password",
+    "passwordPlaceholder": "Password",
+    "submit": "Login",
+    "loggingIn": "Logging in...",
+    "error": "Invalid username or password",
+    "serverError": "Connection error. Please try again later.",
+    "backToHome": "← Back to home"
+  },
+  "Admin": {
+    "title": "Contact Management",
+    "subtitle": "List of contacts",
+    "loading": "Loading...",
+    "logout": "Logout",
+    "backToHome": "Back to home",
+    "noContacts": "No contacts yet",
+    "selectContact": "Select a contact to view details",
+    "contactDetails": "Contact Details",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company",
+    "service": "Interested Service",
+    "message": "Message",
+    "createdAt": "Created At",
+    "delete": "Delete",
+    "confirmDelete": "Are you sure you want to delete this contact?",
+    "deleteError": "Could not delete contact. Please try again."
   }
 }

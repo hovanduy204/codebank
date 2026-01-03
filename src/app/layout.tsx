@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navigation from "@/components/Navigation";
+import ConditionalNavigation from "@/components/ConditionalNavigation";
 import I18nProvider from "@/components/I18nProvider";
+import ZaloChatButton from "@/components/ZaloChatButton";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,11 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Code Bank - Đối tác công nghệ hàng đầu",
+  title: "IntSoft - Đối tác công nghệ hàng đầu",
   description:
-    "SoftBank là công ty công nghệ hàng đầu chuyên về phát triển phần mềm, tư vấn chuyển đổi số và cung cấp giải pháp công nghệ toàn diện.",
+    "IntSoft là công ty công nghệ hàng đầu chuyên về phát triển phần mềm, tư vấn chuyển đổi số và cung cấp giải pháp công nghệ toàn diện.",
   keywords: "công nghệ, phát triển phần mềm, chuyển đổi số, IT, SoftBank",
-  authors: [{ name: "SoftBank" }],
+  authors: [{ name: "IntSoft" }],
 };
 
 export default function RootLayout({
@@ -33,8 +34,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <I18nProvider>
-          <Navigation />
+          <ConditionalNavigation />
           {children}
+          <ZaloChatButton />
         </I18nProvider>
       </body>
     </html>

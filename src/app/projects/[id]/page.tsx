@@ -12,8 +12,8 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   return {
-    title: `Chi tiết dự án ${id} | codebank`,
-    description: 'Chi tiết dự án codebank',
+    title: `Chi tiết dự án ${id} | intsoft`,
+    description: 'Chi tiết dự án intsoft',
   };
 }
 

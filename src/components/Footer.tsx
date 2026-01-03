@@ -15,6 +15,15 @@ export default function Footer() {
     // Removed threshold to avoid type error; adjust if needed based on Framer Motion version
   });
 
+  // Logo size configuration - dễ dàng thay đổi kích thước logo
+  // Có thể dùng Tailwind classes: w-12 (48px), w-14 (56px), w-16 (64px), w-20 (80px), w-24 (96px)
+  // Hoặc arbitrary values: w-[50px], w-[60px], w-[70px], etc.
+  const logoSize = {
+    width: "w-12", // Thay đổi: w-12, w-14, w-16, w-20, w-24 hoặc w-[số]px
+    height: "h-12", // Thay đổi: h-12, h-14, h-16, h-20, h-24 hoặc h-[số]px
+    background: "bg-transparent", // Thay đổi: bg-transparent, bg-white, bg-gray-800, bg-blue-600, etc.
+  };
+
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
   }, []);
@@ -97,12 +106,12 @@ export default function Footer() {
           <motion.div variants={itemVariants} className="lg:col-span-2">
             <div className="flex items-center mb-6">
               <motion.div
-                className="w-20 h-20 bg-white rounded-full flex items-center justify-center mr-4"
+                className={`${logoSize.width} ${logoSize.height} ${logoSize.background} rounded-full flex items-center justify-center mr-4`}
                 whileHover={{ scale: 1.1 }}
                 transition={{ duration: 0.3 }}
               >
                 <img
-                  src="/logos/CB.png"
+                  src="/logos/CB1.png"
                   alt="Your Logo"
                   className="w-full h-full object-cover"
                 />
@@ -264,20 +273,6 @@ export default function Footer() {
           </div>
         </div>
       </motion.div>
-
-      {/* Back to Top Button */}
-      <motion.button
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="fixed bottom-8 right-8 w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 transform hover:scale-110 cursor-pointer"
-        title={t("Footer.backToTop")}
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        whileHover={{ scale: 1.2, rotate: 360 }}
-        whileTap={{ scale: 0.9 }}
-        transition={{ duration: 0.4 }}
-      >
-        <span className="text-xl">↑</span>
-      </motion.button>
     </footer>
   );
 }
